@@ -12,6 +12,7 @@ import {
   Newspaper,
   Image as ImageIcon,
   Inbox,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ const items = [
   { href: "/admin/blog", label: "Blog & nieuws", icon: Newspaper },
   { href: "/admin/media", label: "Media", icon: ImageIcon },
   { href: "/admin/contact", label: "Contact", icon: Inbox },
+  { href: "/admin/gebruikers", label: "Gebruikers", icon: Users },
 ];
 
 export function AdminNav() {
