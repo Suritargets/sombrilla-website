@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, ChevronDown, Clock, Mail, Menu, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, Clock, Mail, Menu, Phone } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { socials } from "@/components/social-icons";
 import { buttonVariants } from "@/components/ui/button";
@@ -79,6 +79,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link href="/book" className={cn(buttonVariants({ variant: "navy", size: "xl" }), "hidden h-11 sm:inline-flex")}>
+              <CalendarCheck className="size-4" /> Book an appointment
+            </Link>
             <Link href="/contact" className={cn(buttonVariants({ variant: "mint", size: "xl" }), "hidden h-11 sm:inline-flex")}>
               Let&apos;s Talk <ArrowRight className="size-4" />
             </Link>
@@ -109,7 +112,10 @@ export function SiteHeader() {
               </div>
             ))}
           </nav>
-          <Link href="/contact" onClick={() => setOpen(false)} className={cn(buttonVariants({ variant: "mint", size: "xl" }), "mt-8 w-full")}>
+          <Link href="/book" onClick={() => setOpen(false)} className={cn(buttonVariants({ variant: "navy", size: "xl" }), "mt-8 w-full")}>
+            <CalendarCheck className="size-4" /> Book an appointment
+          </Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className={cn(buttonVariants({ variant: "mint", size: "xl" }), "mt-3 w-full")}>
             Let&apos;s Talk <ArrowRight className="size-4" />
           </Link>
         </SheetContent>

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Clock, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { BookingCalendar } from "./booking-calendar";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
@@ -19,13 +20,6 @@ type Service = {
 };
 
 const STEPS = ["Service", "Date & time", "Details", "Confirm"];
-
-function todayIso() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-    d.getDate()
-  ).padStart(2, "0")}`;
-}
 
 export function BookingFlow() {
   const router = useRouter();
@@ -154,7 +148,14 @@ export function BookingFlow() {
             <button
               key={s.id}
               type="button"
-              onClick={() => setServiceId(s.id)}
+              onClick={() => {
+                // Free days differ per service, so a picked date no longer counts.
+                if (s.id !== serviceId) {
+                  setDate("");
+                  setStartTime("");
+                }
+                setServiceId(s.id);
+              }}
               className={cn(
                 "flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition-colors",
                 serviceId === s.id
@@ -183,15 +184,8 @@ export function BookingFlow() {
       {step === 1 && (
         <div className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="date">Choose a date</Label>
-            <Input
-              id="date"
-              type="date"
-              min={todayIso()}
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="max-w-xs"
-            />
+            <Label>Choose a date</Label>
+            <BookingCalendar serviceId={serviceId} value={date} onChange={setDate} />
           </div>
           {date && (
             <div className="space-y-2">
