@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getAdmin } from "@/lib/auth";
 
 export const metadata = { title: "Admin login" };
 
@@ -45,14 +47,31 @@ export default async function AdminLoginPage({
   }
 
   if (params.denied) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-navy px-4">
-        <div className="rounded-xl bg-white p-8 text-center max-w-sm">
-          <p className="font-semibold text-navy">Geen toegang</p>
-          <p className="mt-2 text-sm text-muted-foreground">Je account heeft geen admin-rol.</p>
+    // ?denied=1 can linger in the address bar, so check the role again.
+    if (await getAdmin()) redirect("/admin");
+
+    const { auth } = await import("@clerk/nextjs/server");
+    const { userId } = await auth();
+    // Signed out: fall through to the sign-in form below.
+    if (userId) {
+      const { SignOutButton } = await import("@clerk/nextjs");
+      return (
+        <div className="flex min-h-screen items-center justify-center bg-navy px-4">
+          <div className="rounded-xl bg-white p-8 text-center max-w-sm">
+            <p className="font-semibold text-navy">Geen toegang</p>
+            <p className="mt-2 text-sm text-muted-foreground">Je account heeft geen admin-rol.</p>
+            <SignOutButton redirectUrl="/admin/login">
+              <button
+                type="button"
+                className="mt-4 w-full rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-deep"
+              >
+                Uitloggen en ander account gebruiken
+              </button>
+            </SignOutButton>
+          </div>
         </div>
-      </div>
-    );
+      );
+    }
   }
 
   const { SignIn } = await import("@clerk/nextjs");
